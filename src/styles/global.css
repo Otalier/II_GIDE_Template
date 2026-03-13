@@ -32,7 +32,7 @@
 
   /* Primary: The main brand colour. Used for buttons, links, CTAs, active states.
      This is the first colour people associate with the brand. */
-  --primary: oklch(0.205 0 0);
+  --primary: oklch(0.55 0.25 27);
 
   /* Primary Foreground: Text colour ON primary backgrounds.
      Must have high contrast against --primary. Usually white or very dark. */
@@ -40,49 +40,49 @@
 
   /* Secondary: Supporting brand colour. Used for secondary buttons, tags, subtle highlights.
      Should complement --primary without competing with it. */
-  --secondary: oklch(0.97 0 0);
+  --secondary: oklch(0.25 0.01 250);
 
   /* Secondary Foreground: Text colour ON secondary backgrounds. */
-  --secondary-foreground: oklch(0.205 0 0);
+  --secondary-foreground: oklch(0.92 0 0);
 
   /* Accent: Highlight colour for hover states, selected items, decorative elements.
      Can be a brighter or contrasting shade to draw attention. */
-  --accent: oklch(0.97 0 0);
+  --accent: oklch(0.70 0.19 50);
 
   /* Accent Foreground: Text colour ON accent backgrounds. */
-  --accent-foreground: oklch(0.205 0 0);
+  --accent-foreground: oklch(0.15 0 0);
 
   /* ==========================================================================
      SURFACES — Background colours for different layers of the UI
      ========================================================================== */
 
   /* Background: The main page background colour. */
-  --background: oklch(1 0 0);
+  --background: oklch(0.13 0.005 250);
 
   /* Foreground: The main text colour on the page background.
      Must be readable against --background. */
-  --foreground: oklch(0.145 0 0);
+  --foreground: oklch(0.95 0 0);
 
   /* Card: Background colour for cards, containers, and elevated surfaces.
      Usually same as --background or slightly different to create depth. */
-  --card: oklch(1 0 0);
+  --card: oklch(0.18 0.005 250);
 
   /* Card Foreground: Text colour inside cards. */
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.92 0 0);
 
   /* Popover: Background for dropdowns, tooltips, and floating menus. */
-  --popover: oklch(1 0 0);
+  --popover: oklch(0.18 0.005 250);
 
   /* Popover Foreground: Text colour inside popovers. */
-  --popover-foreground: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.92 0 0);
 
   /* Muted: Subtle background for less important areas — disabled states,
      secondary sections, placeholder backgrounds. */
-  --muted: oklch(0.97 0 0);
+  --muted: oklch(0.20 0.005 250);
 
   /* Muted Foreground: Text colour for secondary/less important text.
      Captions, helper text, timestamps. Lighter than --foreground. */
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: oklch(0.65 0 0);
 
   /* ==========================================================================
      FEEDBACK — Colours for user feedback and status indicators
@@ -105,14 +105,14 @@
      ========================================================================== */
 
   /* Border: Default border colour for dividers, card edges, separators. */
-  --border: oklch(0.922 0 0);
+  --border: oklch(0.30 0.005 250);
 
   /* Input: Border colour for form inputs (text fields, selects, textareas). */
-  --input: oklch(0.922 0 0);
+  --input: oklch(0.30 0.005 250);
 
   /* Ring: Focus ring colour — the outline that appears when a user tabs to
      or clicks an interactive element. Should match or complement --primary. */
-  --ring: oklch(0.708 0 0);
+  --ring: oklch(0.55 0.25 27);
 
   /* ==========================================================================
      SHAPE — Border radius controls the "feel" of the design
@@ -121,7 +121,7 @@
   /* Radius: The base border radius. All other radius values scale from this.
      0 = sharp/corporate. 0.5rem = balanced. 1rem+ = soft/friendly.
      Changes every button, card, input, and dialog in one go. */
-  --radius: 0.625rem;
+  --radius: 0.375rem;
 
   /* ==========================================================================
      TYPOGRAPHY — Fonts, sizes, and text feel
@@ -136,6 +136,14 @@
      Can be the same as heading or a complementary font. */
   --font-body: 'Geist Variable', sans-serif;
 
+  /* Heading Weight: How bold headings are.
+     400 = normal, 500 = medium, 600 = semibold, 700 = bold, 800 = extrabold. */
+  --font-weight-heading: 800;
+
+  /* Letter Spacing Heading: Track spacing on headings.
+     Negative = tighter (modern feel). 0 = normal. Positive = spaced out (luxury feel). */
+  --letter-spacing-heading: -0.03em;
+
   /* Hero Size: Font size for the main hero headline on the landing page.
      Big and attention-grabbing. Scales down on mobile via clamp(). */
   --font-size-hero: clamp(2.5rem, 5vw, 4.5rem);
@@ -149,10 +157,6 @@
   /* Small Size: Font size for captions, labels, helper text. */
   --font-size-small: 0.875rem;
 
-  /* Heading Weight: How bold headings are.
-     400 = normal, 500 = medium, 600 = semibold, 700 = bold, 800 = extrabold. */
-  --font-weight-heading: 700;
-
   /* Body Weight: How bold body text is. Usually 400 (normal). */
   --font-weight-body: 400;
 
@@ -161,10 +165,6 @@
 
   /* Line Height Relaxed: For body text — more spacing improves readability. */
   --line-height-relaxed: 1.7;
-
-  /* Letter Spacing Heading: Track spacing on headings.
-     Negative = tighter (modern feel). 0 = normal. Positive = spaced out (luxury feel). */
-  --letter-spacing-heading: -0.02em;
 
   /* ==========================================================================
      SPACING & LAYOUT — Controls the overall page feel
@@ -219,14 +219,14 @@
      SIDEBAR — Dashboard sidebar colours (used in Next.js admin panel)
      ========================================================================== */
 
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar: oklch(0.15 0.005 250);
+  --sidebar-foreground: oklch(0.92 0 0);
+  --sidebar-primary: oklch(0.55 0.25 27);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-accent: oklch(0.20 0.005 250);
+  --sidebar-accent-foreground: oklch(0.92 0 0);
+  --sidebar-border: oklch(0.30 0.005 250);
+  --sidebar-ring: oklch(0.55 0.25 27);
 }
 
 /* ============================================================================
