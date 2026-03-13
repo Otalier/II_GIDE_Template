@@ -1,17 +1,105 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Business Name" description="Your tagline goes here">
+
+  <!-- ====== HERO SECTION ====== -->
+  <section class="flex min-h-[80vh] flex-col items-center justify-center px-[var(--spacing-container)] text-center">
+    <h1 class="max-w-4xl" style="font-size: var(--font-size-hero);">
+      Business Name
+    </h1>
+    <p class="mx-auto mt-4 max-w-2xl text-muted-foreground" style="font-size: var(--font-size-body);">
+      Your tagline goes here. A short description of what the business does and who it serves.
+    </p>
+    <div class="mt-8 flex gap-4">
+      <a href="#services" class="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-primary/90">
+        Our Services
+      </a>
+      <a href="#contact" class="inline-flex h-11 items-center justify-center rounded-lg border border-border px-6 font-medium transition-colors hover:bg-accent hover:text-accent-foreground">
+        Contact Us
+      </a>
+    </div>
+  </section>
+
+  <!-- ====== SERVICES SECTION ====== -->
+  <section id="services" class="mx-auto max-w-[var(--max-width)] px-[var(--spacing-container)]" style="padding-block: var(--spacing-section);">
+    <h2 class="text-center" style="font-size: var(--font-size-section);">
+      Our Services
+    </h2>
+    <p class="mx-auto mt-2 max-w-2xl text-center text-muted-foreground">
+      What we offer
+    </p>
+
+    <div class="mt-12 grid gap-[var(--spacing-grid)] sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Service Card 1 -->
+      <div class="rounded-[var(--radius)] border border-border p-[var(--spacing-card)]" style="box-shadow: var(--shadow-md);">
+        <h3 class="text-lg font-semibold">Service One</h3>
+        <p class="mt-2 text-muted-foreground" style="font-size: var(--font-size-body);">
+          Description of the first service offered.
+        </p>
+        <p class="mt-4 font-semibold text-primary">N10,000/month</p>
+      </div>
+
+      <!-- Service Card 2 -->
+      <div class="rounded-[var(--radius)] border border-border p-[var(--spacing-card)]" style="box-shadow: var(--shadow-md);">
+        <h3 class="text-lg font-semibold">Service Two</h3>
+        <p class="mt-2 text-muted-foreground" style="font-size: var(--font-size-body);">
+          Description of the second service offered.
+        </p>
+        <p class="mt-4 font-semibold text-primary">N15,000/month</p>
+      </div>
+
+      <!-- Service Card 3 -->
+      <div class="rounded-[var(--radius)] border border-border p-[var(--spacing-card)]" style="box-shadow: var(--shadow-md);">
+        <h3 class="text-lg font-semibold">Service Three</h3>
+        <p class="mt-2 text-muted-foreground" style="font-size: var(--font-size-body);">
+          Description of the third service offered.
+        </p>
+        <p class="mt-4 font-semibold text-primary">N25,000/month</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ABOUT SECTION ====== -->
+  <section id="about" class="bg-muted">
+    <div class="mx-auto max-w-[var(--max-width)] px-[var(--spacing-container)]" style="padding-block: var(--spacing-section);">
+      <h2 class="text-center" style="font-size: var(--font-size-section);">
+        About Us
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
+        A paragraph about the business. History, mission, what makes them different.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT SECTION ====== -->
+  <section id="contact" class="mx-auto max-w-[var(--max-width)] px-[var(--spacing-container)]" style="padding-block: var(--spacing-section);">
+    <h2 class="text-center" style="font-size: var(--font-size-section);">
+      Get In Touch
+    </h2>
+    <div class="mx-auto mt-8 max-w-md text-center">
+      <p class="text-muted-foreground">
+        Ready to get started? Reach out to us.
+      </p>
+      <div class="mt-6 space-y-2">
+        <p>+234 000 000 0000</p>
+        <p>hello@business.com</p>
+        <p>123 Street Name, City, Nigeria</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="border-t border-border">
+    <div class="mx-auto flex max-w-[var(--max-width)] items-center justify-between px-[var(--spacing-container)] py-6">
+      <p class="text-muted-foreground" style="font-size: var(--font-size-small);">
+        &copy; 2026 Business Name. All rights reserved.
+      </p>
+      <p class="text-muted-foreground" style="font-size: var(--font-size-small);">
+        Built by <a href="#" class="text-primary hover:underline">G.I.D.E</a>
+      </p>
+    </div>
+  </footer>
+
+</BaseLayout>

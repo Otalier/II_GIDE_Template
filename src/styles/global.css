@@ -5,125 +5,344 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ============================================================================
+   G.I.D.E THEME FILE
+   ============================================================================
+   Change these variables to rebrand the entire site for a new client.
+   Every ShadCN component, every layout, every section reads from these.
+
+   HOW TO USE:
+   1. Copy this file when starting a new client project
+   2. Update the values in the "CLIENT BRAND" section
+   3. Optionally tweak typography, spacing, and layout sections
+   4. Everything else updates automatically
+
+   COLOUR FORMAT: oklch(lightness chroma hue)
+   - Lightness: 0 = black, 1 = white
+   - Chroma: 0 = grey, higher = more saturated
+   - Hue: 0-360 degree colour wheel (0=red, 120=green, 240=blue)
+   - Use https://oklch.com to pick colours visually
+   ============================================================================ */
+
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.809 0.105 251.813);
-    --chart-2: oklch(0.623 0.214 259.815);
-    --chart-3: oklch(0.546 0.245 262.881);
-    --chart-4: oklch(0.488 0.243 264.376);
-    --chart-5: oklch(0.424 0.199 265.638);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+
+  /* ==========================================================================
+     CLIENT BRAND — Change these first for each new client
+     ========================================================================== */
+
+  /* Primary: The main brand colour. Used for buttons, links, CTAs, active states.
+     This is the first colour people associate with the brand. */
+  --primary: oklch(0.205 0 0);
+
+  /* Primary Foreground: Text colour ON primary backgrounds.
+     Must have high contrast against --primary. Usually white or very dark. */
+  --primary-foreground: oklch(0.985 0 0);
+
+  /* Secondary: Supporting brand colour. Used for secondary buttons, tags, subtle highlights.
+     Should complement --primary without competing with it. */
+  --secondary: oklch(0.97 0 0);
+
+  /* Secondary Foreground: Text colour ON secondary backgrounds. */
+  --secondary-foreground: oklch(0.205 0 0);
+
+  /* Accent: Highlight colour for hover states, selected items, decorative elements.
+     Can be a brighter or contrasting shade to draw attention. */
+  --accent: oklch(0.97 0 0);
+
+  /* Accent Foreground: Text colour ON accent backgrounds. */
+  --accent-foreground: oklch(0.205 0 0);
+
+  /* ==========================================================================
+     SURFACES — Background colours for different layers of the UI
+     ========================================================================== */
+
+  /* Background: The main page background colour. */
+  --background: oklch(1 0 0);
+
+  /* Foreground: The main text colour on the page background.
+     Must be readable against --background. */
+  --foreground: oklch(0.145 0 0);
+
+  /* Card: Background colour for cards, containers, and elevated surfaces.
+     Usually same as --background or slightly different to create depth. */
+  --card: oklch(1 0 0);
+
+  /* Card Foreground: Text colour inside cards. */
+  --card-foreground: oklch(0.145 0 0);
+
+  /* Popover: Background for dropdowns, tooltips, and floating menus. */
+  --popover: oklch(1 0 0);
+
+  /* Popover Foreground: Text colour inside popovers. */
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* Muted: Subtle background for less important areas — disabled states,
+     secondary sections, placeholder backgrounds. */
+  --muted: oklch(0.97 0 0);
+
+  /* Muted Foreground: Text colour for secondary/less important text.
+     Captions, helper text, timestamps. Lighter than --foreground. */
+  --muted-foreground: oklch(0.556 0 0);
+
+  /* ==========================================================================
+     FEEDBACK — Colours for user feedback and status indicators
+     ========================================================================== */
+
+  /* Destructive: Error states, delete buttons, danger actions.
+     Standard red — only change if the brand has a specific error colour. */
+  --destructive: oklch(0.577 0.245 27.325);
+
+  /* Success: Confirmation messages, completed states, positive indicators.
+     Used for "Payment successful", "Member added", etc. */
+  --success: oklch(0.52 0.17 142);
+
+  /* Warning: Alerts, pending states, "are you sure?" moments.
+     Used for "Payment overdue", "Subscription expiring", etc. */
+  --warning: oklch(0.75 0.18 85);
+
+  /* ==========================================================================
+     BORDERS & INPUTS — Lines, form fields, focus states
+     ========================================================================== */
+
+  /* Border: Default border colour for dividers, card edges, separators. */
+  --border: oklch(0.922 0 0);
+
+  /* Input: Border colour for form inputs (text fields, selects, textareas). */
+  --input: oklch(0.922 0 0);
+
+  /* Ring: Focus ring colour — the outline that appears when a user tabs to
+     or clicks an interactive element. Should match or complement --primary. */
+  --ring: oklch(0.708 0 0);
+
+  /* ==========================================================================
+     SHAPE — Border radius controls the "feel" of the design
+     ========================================================================== */
+
+  /* Radius: The base border radius. All other radius values scale from this.
+     0 = sharp/corporate. 0.5rem = balanced. 1rem+ = soft/friendly.
+     Changes every button, card, input, and dialog in one go. */
+  --radius: 0.625rem;
+
+  /* ==========================================================================
+     TYPOGRAPHY — Fonts, sizes, and text feel
+     ========================================================================== */
+
+  /* Font Heading: The font used for headings (h1-h6), hero text, section titles.
+     Import the font at the top of this file or in the layout.
+     Examples: "Inter", "Playfair Display", "Space Grotesk", "DM Sans" */
+  --font-heading: 'Geist Variable', sans-serif;
+
+  /* Font Body: The font used for paragraphs, descriptions, general text.
+     Can be the same as heading or a complementary font. */
+  --font-body: 'Geist Variable', sans-serif;
+
+  /* Hero Size: Font size for the main hero headline on the landing page.
+     Big and attention-grabbing. Scales down on mobile via clamp(). */
+  --font-size-hero: clamp(2.5rem, 5vw, 4.5rem);
+
+  /* Section Heading Size: Font size for section titles (Services, Pricing, etc). */
+  --font-size-section: clamp(1.75rem, 3vw, 2.5rem);
+
+  /* Body Size: Base font size for paragraphs and general text. */
+  --font-size-body: 1rem;
+
+  /* Small Size: Font size for captions, labels, helper text. */
+  --font-size-small: 0.875rem;
+
+  /* Heading Weight: How bold headings are.
+     400 = normal, 500 = medium, 600 = semibold, 700 = bold, 800 = extrabold. */
+  --font-weight-heading: 700;
+
+  /* Body Weight: How bold body text is. Usually 400 (normal). */
+  --font-weight-body: 400;
+
+  /* Line Height Tight: For headings — tighter line spacing looks better on big text. */
+  --line-height-tight: 1.1;
+
+  /* Line Height Relaxed: For body text — more spacing improves readability. */
+  --line-height-relaxed: 1.7;
+
+  /* Letter Spacing Heading: Track spacing on headings.
+     Negative = tighter (modern feel). 0 = normal. Positive = spaced out (luxury feel). */
+  --letter-spacing-heading: -0.02em;
+
+  /* ==========================================================================
+     SPACING & LAYOUT — Controls the overall page feel
+     ========================================================================== */
+
+  /* Max Width: Maximum width of the content area.
+     1200px = standard. 1000px = narrow/editorial. 1400px = wide/modern. */
+  --max-width: 1200px;
+
+  /* Section Gap: Vertical space between major page sections.
+     Bigger = more breathing room, feels premium. Smaller = compact. */
+  --spacing-section: 6rem;
+
+  /* Card Padding: Internal padding inside cards and containers. */
+  --spacing-card: 1.5rem;
+
+  /* Container Padding: Side padding on mobile. Prevents content touching screen edge. */
+  --spacing-container: 1.5rem;
+
+  /* Grid Gap: Space between items in grid layouts (services, pricing cards, team). */
+  --spacing-grid: 2rem;
+
+  /* Nav Height: Height of the navigation bar. */
+  --nav-height: 4rem;
+
+  /* ==========================================================================
+     SHADOWS — Depth and elevation
+     ========================================================================== */
+
+  /* Shadow Small: Subtle shadow for buttons, small interactive elements. */
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.05);
+
+  /* Shadow Medium: Card shadow — gives a sense of elevation from the background. */
+  --shadow-md: 0 4px 12px oklch(0 0 0 / 0.08);
+
+  /* Shadow Large: Modal/dialog shadow — highest elevation, strongest depth. */
+  --shadow-lg: 0 10px 30px oklch(0 0 0 / 0.12);
+
+  /* ==========================================================================
+     CHARTS — Colours for data visualisation (dashboard graphs, stats)
+     ========================================================================== */
+
+  /* Chart colours: Used by Recharts/Tremor for bar charts, line graphs, pie charts.
+     Pick colours that work well together and match the brand. */
+  --chart-1: oklch(0.809 0.105 251.813);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.546 0.245 262.881);
+  --chart-4: oklch(0.488 0.243 264.376);
+  --chart-5: oklch(0.424 0.199 265.638);
+
+  /* ==========================================================================
+     SIDEBAR — Dashboard sidebar colours (used in Next.js admin panel)
+     ========================================================================== */
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
+
+/* ============================================================================
+   DARK MODE
+   ============================================================================
+   Automatically applied when the page has class="dark".
+   These override the light mode values above.
+   Adjust these to match the brand's dark mode feel.
+   ============================================================================ */
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.809 0.105 251.813);
-    --chart-2: oklch(0.623 0.214 259.815);
-    --chart-3: oklch(0.546 0.245 262.881);
-    --chart-4: oklch(0.488 0.243 264.376);
-    --chart-5: oklch(0.424 0.199 265.638);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.62 0.17 142);
+  --warning: oklch(0.80 0.15 85);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.809 0.105 251.813);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.546 0.245 262.881);
+  --chart-4: oklch(0.488 0.243 264.376);
+  --chart-5: oklch(0.424 0.199 265.638);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* ============================================================================
+   TAILWIND THEME MAPPING — Connects CSS variables to Tailwind classes
+   ============================================================================
+   This section maps the variables above to Tailwind's utility classes.
+   You should NOT need to edit this section. It's auto-generated by ShadCN.
+   ============================================================================ */
+
 @theme inline {
-    --font-sans: 'Geist Variable', sans-serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
     @apply bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
-    }
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-heading);
+  }
+  p, li, td {
+    font-weight: var(--font-weight-body);
+    line-height: var(--line-height-relaxed);
+  }
 }
